@@ -66,7 +66,7 @@ main { flex: 1; }
   text-align: center;
   padding: 64px 24px;
 }
-.hero img { width: min(340px, 70vw); height: auto; margin-bottom: 48px; }
+.hero img { width: min(238px, 49vw); height: auto; margin-bottom: 48px; }
 .hero p { max-width: 560px; color: var(--muted); font-size: 1.02rem; }
 .hero p + p { margin-top: 12px; }
 
@@ -93,6 +93,7 @@ main { flex: 1; }
 }
 .title-block h2 em { font-style: italic; }
 .title-block .format {
+  margin-bottom: 0;
   font-size: 0.72rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -114,12 +115,6 @@ main { flex: 1; }
   letter-spacing: 0.04em;
 }
 
-/* Placeholder text: James replaces these. Delete this rule once all text is final. */
-.ph {
-  color: #e8c46a !important;
-  outline: 1px dashed #e8c46a;
-  outline-offset: 4px;
-}
 
 @media (max-width: 600px) {
   .brand span { display: none; }
