@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Rad Nano Studios</title>
+<meta name="description" content="Rad Nano Studios is an independent film and television company building a slate of high-concept titles.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/rns-mark-white.png" alt="Rad Nano Studios"><span>Rad Nano Studios</span></a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="titles.html">Titles</a></li>
+        <li><a href="contact.html" aria-current="page">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="page wrap">
+    <h1>Contact</h1>
+    <p class="ph">[One line, your wording, about who should reach out.]</p>
+    <form id="contact-form" class="contact-form" action="https://api.web3forms.com/submit" method="POST">
+      <!-- Web3Forms access key. This key is public by design; it does not reveal the email address. -->
+      <input type="hidden" name="access_key" value="4312cfe6-fbf0-4769-8926-face1094bec7">
+      <input type="hidden" name="subject" value="radnano.com contact form">
+      <input type="hidden" name="from_name" value="radnano.com">
+      <!-- Spam trap: real visitors never see or fill this field -->
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+
+      <label for="name">Name</label>
+      <input type="text" id="name" name="name" required maxlength="100">
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" required maxlength="150">
+
+      <label for="company">Company (optional)</label>
+      <input type="text" id="company" name="company" maxlength="150">
+
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="6" required maxlength="4000"></textarea>
+
+      <button type="submit">Send</button>
+      <p id="form-status" class="form-status" role="status"></p>
+    </form>
+  </section>
+  <script>
+    (function () {
+      var form = document.getElementById('contact-form');
+      var status = document.getElementById('form-status');
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var btn = form.querySelector('button');
+        btn.disabled = true;
+        status.textContent = 'Sending...';
+        fetch(form.action, { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(form) })
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            if (data.success) {
+              form.reset();
+              status.textContent = 'Thank you. Your message was sent.';
+            } else {
+              status.textContent = 'The message did not send. Please try again.';
+            }
+          })
+          .catch(function () { status.textContent = 'The message did not send. Please try again.'; })
+          .then(function () { btn.disabled = false; });
+      });
+    })();
+  </script>
+</main>
+<footer class="site-footer">
+  <div class="wrap">&copy; 2026 Rad Nano, LLC. Rad Nano Studios is a registered trade name of Rad Nano, LLC.</div>
+</footer>
+</body>
+</html>

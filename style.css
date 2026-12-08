@@ -1,0 +1,153 @@
+/* Rad Nano Studios - radnano.com */
+:root {
+  --bg: #0e0e10;
+  --bg-raised: #17171a;
+  --text: #f2f2f2;
+  --muted: #9a9aa2;
+  --line: #2a2a2f;
+  --max: 960px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { height: 100%; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 400;
+  line-height: 1.7;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--text); }
+
+/* Header */
+.site-header {
+  border-bottom: 1px solid var(--line);
+}
+.site-header .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 18px;
+  padding-bottom: 18px;
+}
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.brand img { height: 34px; width: auto; display: block; }
+.brand span { font-weight: 600; letter-spacing: 0.18em; font-size: 0.8rem; text-transform: uppercase; }
+
+nav ul { list-style: none; display: flex; gap: 28px; }
+nav a {
+  text-decoration: none;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color 0.2s;
+}
+nav a:hover, nav a[aria-current="page"] { color: var(--text); }
+
+.wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+
+main { flex: 1; }
+
+/* Landing */
+.hero {
+  min-height: calc(100vh - 160px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 64px 24px;
+}
+.hero img { width: min(340px, 70vw); height: auto; margin-bottom: 48px; }
+.hero p { max-width: 560px; color: var(--muted); font-size: 1.02rem; }
+.hero p + p { margin-top: 12px; }
+
+/* Inner pages */
+.page { padding-top: 72px; padding-bottom: 96px; }
+.page h1 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin-bottom: 40px;
+}
+.page p { color: var(--muted); max-width: 640px; }
+.page p + p { margin-top: 16px; }
+
+.title-block {
+  border-top: 1px solid var(--line);
+  padding: 40px 0;
+}
+.title-block h2 {
+  font-size: 1.5rem;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+.title-block h2 em { font-style: italic; }
+.title-block .format {
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+
+.contact-line { margin-top: 32px; font-size: 1.05rem; }
+.contact-line a { text-decoration: none; border-bottom: 1px solid var(--muted); }
+.contact-line a:hover { border-color: var(--text); }
+
+/* Footer */
+.site-footer { border-top: 1px solid var(--line); }
+.site-footer .wrap {
+  padding-top: 22px;
+  padding-bottom: 22px;
+  font-size: 0.72rem;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+/* Placeholder text: James replaces these. Delete this rule once all text is final. */
+.ph {
+  color: #e8c46a !important;
+  outline: 1px dashed #e8c46a;
+  outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+  .brand span { display: none; }
+  nav ul { gap: 18px; }
+  .page { padding-top: 48px; }
+}
+
+.page h1 + p { margin-bottom: 40px; }
+
+/* Contact form */
+.contact-form { max-width: 560px; margin-top: 8px; display: flex; flex-direction: column; }
+.contact-form label {
+  font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--muted); margin: 20px 0 8px;
+}
+.contact-form input, .contact-form textarea {
+  background: var(--bg-raised); color: var(--text);
+  border: 1px solid var(--line); border-radius: 2px;
+  padding: 12px 14px; font: inherit; font-size: 0.95rem;
+}
+.contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: var(--muted); }
+.contact-form textarea { resize: vertical; }
+.contact-form button {
+  margin-top: 28px; align-self: flex-start;
+  background: var(--text); color: var(--bg); border: 0; border-radius: 2px;
+  padding: 12px 34px; font: inherit; font-size: 0.78rem; font-weight: 600;
+  letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer;
+}
+.contact-form button:disabled { opacity: 0.5; cursor: default; }
+.form-status { margin-top: 16px; min-height: 1.5em; }
+.hp { display: none; }
