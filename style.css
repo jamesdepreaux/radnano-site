@@ -68,7 +68,7 @@ main { flex: 1; }
   padding: 64px 24px;
 }
 .hero img { width: min(238px, 49vw); height: auto; margin-bottom: 48px; }
-.hero p { max-width: 570px; color: var(--muted); font-size: 1.02rem; }
+.hero p { max-width: 600px; color: var(--muted); font-size: 1.02rem; }
 .hero p + p { margin-top: 12px; }
 
 /* Inner pages */
