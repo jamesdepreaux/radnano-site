@@ -179,3 +179,15 @@ main { flex: 1; }
 
 /* Placeholder text: replaced before launch */
 .ph { color: #e8c46a !important; outline: 1px dashed #e8c46a; outline-offset: 4px; }
+
+/* Approach page */
+.approach h2 {
+  font-size: 1.35rem; font-weight: 500; margin: 56px 0 18px;
+}
+.approach h2:first-of-type { margin-top: 0; }
+.approach .subtitle { font-style: italic; margin-bottom: 20px; }
+.approach strong { color: var(--text); font-weight: 600; }
+.approach ol.keys { color: var(--muted); max-width: 640px; margin: 16px 0 20px 22px; }
+.approach ol.keys li { margin-bottom: 12px; padding-left: 6px; }
+.approach ol.keys li::marker { color: var(--accent); font-weight: 600; }
+.approach .closing { color: var(--text) !important; margin-top: 28px; font-size: 1.05rem; }
